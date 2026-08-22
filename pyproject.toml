@@ -1,0 +1,13 @@
+[project]
+name = "plan-time"
+version = "0.0.1"
+description = "Abstracted job/appointment-family scheduler with a live auto-resolve UX on a CP-SAT core"
+requires-python = ">=3.12"
+dependencies = [
+    "ortools>=9.11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]

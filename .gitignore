@@ -1,0 +1,20 @@
+# Throwaway workspace (never committed — see rules/shared.md)
+scratch/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+web/build/
+web/.svelte-kit/
+
+# OS / editor
+.DS_Store
+
+# Local env/secrets
+.env
+*.local
