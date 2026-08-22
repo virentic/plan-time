@@ -2,17 +2,19 @@
 
 (roadmap: 2026-08-22-job-family-roadmap.md)
 
-**Status:** READY (anchors ratified 2026-08-22; repo bootstrapped — the
-remaining M1 Phase-3 items (CI, web skeleton) do NOT block this
-markdown-only milestone)
+**Status:** IMPLEMENTED — awaiting owner review (all four phases done
+2026-08-22; anchors ratified 2026-08-22; the remaining M1 Phase-3 items (CI,
+web skeleton) did not block this markdown-only milestone).
+Verification + acceptance traceability:
+`implementations/2026-08-22-m2-design-foundations/`.
 **Effort:** ~2–3 weeks, paper/markdown only — no code. This milestone is
 cheap by design: it is the rule-of-three exercise that prevents the
 school-skeleton problem from recurring as a plumber-skeleton problem.
 
-- [ ] Phase 1: Anchor domain selection
-- [ ] Phase 2: Rule-of-three constraint matrix
-- [ ] Phase 3: Abstract schema + solve-stage mapping + constraint library v0
-- [ ] Phase 4: Expressibility reality check (go/kill for the design)
+- [x] Phase 1: Anchor domain selection
+- [x] Phase 2: Rule-of-three constraint matrix
+- [x] Phase 3: Abstract schema + solve-stage mapping + constraint library v0
+- [x] Phase 4: Expressibility reality check (go/kill for the design)
 
 ## Goal
 
@@ -25,7 +27,20 @@ before M3 writes any solver code:
 3. `docs/design/schema-and-library-v0.md` — entity schema, solve stages,
    and the closed constraint-template library.
 
-## Phase 1: Anchor domain selection
+**Delivered:** the three above, plus a fourth —
+`docs/design/expressibility-check.md`, holding Phase 4's hand-translations.
+Splitting it out kept `anchor-domains.md` to the anchors themselves and the
+verdicts, rather than growing a second document inside the first.
+
+## ✅ Phase 1: Anchor domain selection — DONE
+
+**Outcome:** the three roadmap defaults confirmed, no substitution. Recorded
+in `docs/design/anchor-domains.md` with per-anchor instance tables (counts:
+resources, jobs/day, venues, horizon). Selection rests on schema spread — A
+mobile/no-venue, B venue+equipment, C high-volume/group-shaped — which is what
+makes the rule-of-three adversarial. Instance provenance (reconstructed from
+public domain knowledge) is recorded as accepted methodology per
+`rules/shared.md` §R&D Mode, not as debt.
 
 Owner accepted the three defaults (2026-08-22): **trades dispatch,
 clinic/therapist appointments, tutoring center**.
@@ -55,7 +70,15 @@ Acceptance: three anchors chosen and recorded with a one-paragraph
 realistic instance sketch each (counts: resources, jobs/day, venues,
 horizon).
 
-## Phase 2: Rule-of-three constraint matrix
+## ✅ Phase 2: Rule-of-three constraint matrix — DONE
+
+**Outcome:** `docs/design/constraint-matrix.md` — 26 hard rows + 11 objective
+rows, all classified, all carrying PrepTime provenance
+(`prep-time-web@1b5b4cba`) or marked NEW. Transfer measured at **20 direct
+ports / 15 NEW / 2 deliberately excluded**. Six inter-anchor disagreements
+resolved as written decisions D1–D6 (the two consequential ones: the
+demand-side party is a first-class `participant` entity, and venue ≠
+location).
 
 For each anchor, enumerate entities, hard constraints, soft objectives —
 from public domain descriptions, competitor feature lists, and general
@@ -79,7 +102,16 @@ Acceptance: matrix complete for all three anchors; every row classified;
 disagreements between anchors resolved with a written decision (the
 "where the three disagree, the abstraction needs a decision" rule).
 
-## Phase 3: Abstract schema + solve stages + constraint library v0
+## ✅ Phase 3: Abstract schema + solve stages + constraint library v0 — DONE
+
+**Outcome:** `docs/design/schema-and-library-v0.md` — 10-entity schema, the
+PrepTime+3-anchor vocabulary mapping table, the two-stage decomposition
+retained with a new **Stage 1.5** for group formation and a bounded
+(3-iteration) travel feedback loop for Anchor A, and the **closed library of
+25 templates** with one page each. Objective families and per-anchor lex
+orderings included. M5 kill/pivot criteria drafted in §5 — shape settled, the
+threshold N left open per owner direction and the plan's own "finalized in
+M5".
 
 - **Entity schema:** `resource`, `job`, `venue`, `skill/tag`,
   `time-grid/horizon`, `assignment pin` — nouns only, no behavior. Explicit
@@ -114,7 +146,24 @@ Acceptance: all three docs merged; every constraint-matrix core/template
 row has a library entry; the meta-language non-goal restated in the
 library doc's header.
 
-## Phase 4: Expressibility reality check (go/kill)
+## ✅ Phase 4: Expressibility reality check (go/kill) — DONE
+
+**Outcome: GO — the family boundary held.** Verdicts appended to
+`docs/design/anchor-domains.md` §Phase 4; full hand-translations in the
+added fourth artifact `docs/design/expressibility-check.md`. A: GO (travel-time
+*minimization* deferred out of v0). B: GO. C: YELLOW→GO — group composition
+was a genuine expressibility failure, resolved by **2** new templates
+(`participant_exclusivity`, `group_formation`) at the top of the yellow band rather than by admitting a user-supplied matching
+predicate, which would have been the red outcome. Phase 4 also caught a real
+Phase-3 defect (`resource_continuity` referenced but unwritten → added as
+T25), which is the mechanism working as intended.
+
+**Caveat:** the verdicts rest on reconstructed instances — the accepted
+methodology under §R&D Mode. They prove internal adequacy of the schema and
+that the family boundary holds against a realistic reading of each domain.
+A late-surfacing real-world constraint stays possible and is absorbed by the
+library's one-page extension rigor, which is a bounded design task rather
+than a schema rewrite. Sufficient to proceed to M3.
 
 For each anchor, **construct 1–2 faithfully realistic instances** from
 public domain knowledge (realistic scale, messy availability windows, the

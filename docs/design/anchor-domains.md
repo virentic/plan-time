@@ -36,10 +36,13 @@ party (customer/patient/student) an entity with its own calendar, or an
 attribute of the job?** and **is place a scarce resource, or a travel cost?**
 Phase 2 records those decisions.
 
-Substitution was left open during Phase 1 in case practitioner reachability
-demanded it. No substitution was made: reachability is not yet established
-for any of the three (see §Reachability debt), so it cannot discriminate
-between them, and the three chosen anchors maximize schema spread.
+Substitution was left open during Phase 1. **No substitution was made.** The
+roadmap's original escape hatch was practitioner reachability, which
+`rules/shared.md` §R&D Mode has since removed as a criterion entirely — so the
+decision rests on schema spread alone, and the three defaults maximize it. The
+nearest rejected candidate, home-care visits, was dropped precisely because it
+is close to a clone of Anchor A (mobile resources, travel coupling) and would
+have bought a fourth anchor's cost with almost no new design pressure.
 
 ## Anchor A — Trades dispatch (residential plumbing + HVAC service)
 
