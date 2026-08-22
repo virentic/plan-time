@@ -1,19 +1,22 @@
 # M1: New Repo Bootstrap (roadmap: 2026-08-22-job-family-roadmap.md)
 
 **Status:** IN PROGRESS — Phases 1, 2, 4 done; Phase 3 CI + web skeleton
-done, branch protection pending the first green build on `main`
+done and verified with real PRs; branch protection blocked on an owner
+action (GitHub App permission scope)
 **Effort:** ~1 week (mostly scaffolding; heavy porting is M3/M4)
 
 - [x] Phase 1: Decisions (owner + architect)
 - [x] Phase 2: Repo creation & access (owner created `virentic/plan-time`,
       Semper Surf access verified by the bootstrap push, 2026-08-22)
 - [ ] Phase 3: Scaffold — rules/workflows/skeleton DONE (bootstrap commit);
-      Cloud Build PR-gate CI + `web/` SvelteKit skeleton DONE
-      (2026-08-22, this commit); **remaining: `main` branch protection**
-      (needs one real PR through `plan-time-pr-gate-main` first so the
-      status-check context exists to require)
+      Cloud Build PR-gate CI + `web/` SvelteKit skeleton DONE and verified
+      with real PRs (2026-08-22, PRs #1 dev, #2 dev→main, both green);
+      **remaining: `main` branch protection — owner action, see note
+      below**
 - [x] Phase 4: Migrate roadmap + plans; wire agent conventions (this
       bootstrap commit + tombstones in `prep-time-web`)
+
+**Owner action needed to close Phase 3:** `gh api repos/virentic/plan-time/branches/main/protection` (and the GitHub Settings UI equivalent) 403s under the Semper Surf GitHub App token — "Resource not accessible by integration". Branch protection needs the App's `administration` permission, which isn't currently granted (same class of gate as Phase 2's app-installation step — an agent can't self-grant it). Owner options: (a) add `administration: write` to the Semper Surf GitHub App's permission set in the org's App settings, then an agent can create the protection rule via `gh api`/`gh ruleset`; or (b) the owner adds it directly in GitHub → Settings → Branches → add rule for `main` → require status check `plan-time-pr-gate-main` (context name confirmed live via PR #2). Once done, flip Phase 3's checkbox.
 
 ## Goal
 
