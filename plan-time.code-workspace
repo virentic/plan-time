@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": "/Users/virens/Dropbox/a-virentic/code/plan-time"
+		}
+	],
+  "settings": { // SCOUT / RESEARCHER / GNNs
+    "workbench.colorTheme": "Night Owl",
+    "workbench.colorCustomizations": {
+      "titleBar.activeBackground": "#405b9b", // Deep Blue
+      "titleBar.activeForeground": "#ffffff",
+      "titleBar.inactiveBackground": "#202d4d",
+      "titleBar.inactiveForeground": "#99999980",
+      "editor.background": "#011627", // Deepest Blue
+      "terminal.background": "#000c14", // Near-Black Navy (Creates separation)
+      "terminal.foreground": "#d6deeb",
+      "sideBar.background": "#01111d"
+    }
+  }
+}

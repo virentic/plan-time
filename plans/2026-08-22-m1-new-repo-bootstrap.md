@@ -1,22 +1,50 @@
 # M1: New Repo Bootstrap (roadmap: 2026-08-22-job-family-roadmap.md)
 
-**Status:** IN PROGRESS — Phases 1, 2, 4 done; Phase 3 CI + web skeleton
-done and verified with real PRs; branch protection blocked on an owner
-action (GitHub App permission scope)
-**Effort:** ~1 week (mostly scaffolding; heavy porting is M3/M4)
+**Status:** COMPLETE — all 4 phases done (2026-08-22). Phase 3's
+branch-protection item was **dropped by owner decision, not completed**:
+same day, the owner ratified a dramatically streamlined single-trunk
+workflow (see §Process pivot below), under which branch protection, the
+`dev` branch, and required PR gates have no role until a deploy target
+exists (M4/M5).
 
 - [x] Phase 1: Decisions (owner + architect)
 - [x] Phase 2: Repo creation & access (owner created `virentic/plan-time`,
       Semper Surf access verified by the bootstrap push, 2026-08-22)
-- [ ] Phase 3: Scaffold — rules/workflows/skeleton DONE (bootstrap commit);
+- [x] Phase 3: Scaffold — rules/workflows/skeleton DONE (bootstrap commit);
       Cloud Build PR-gate CI + `web/` SvelteKit skeleton DONE and verified
       with real PRs (2026-08-22, PRs #1 dev, #2 dev→main, both green);
-      **remaining: `main` branch protection — owner action, see note
-      below**
+      `main` branch protection dropped per §Process pivot
 - [x] Phase 4: Migrate roadmap + plans; wire agent conventions (this
       bootstrap commit + tombstones in `prep-time-web`)
 
-**Owner action needed to close Phase 3:** `gh api repos/virentic/plan-time/branches/main/protection` (and the GitHub Settings UI equivalent) 403s under the Semper Surf GitHub App token — "Resource not accessible by integration". Branch protection needs the App's `administration` permission, which isn't currently granted (same class of gate as Phase 2's app-installation step — an agent can't self-grant it). Owner options: (a) add `administration: write` to the Semper Surf GitHub App's permission set in the org's App settings, then an agent can create the protection rule via `gh api`/`gh ruleset`; or (b) the owner adds it directly in GitHub → Settings → Branches → add rule for `main` → require status check `plan-time-pr-gate-main` (context name confirmed live via PR #2). Once done, flip Phase 3's checkbox.
+## Process pivot (owner, 2026-08-22, post-Phase-3)
+
+The git-flow ceremony ported from `prep-time-web` (feat/* → dev → main,
+PR gates, required checks) was **over-sized for this repo's stage** — it
+exists there to protect a CD pipeline deploying to a prod VM with real
+users; plan-time has no deploy target and won't for weeks. Owner-ratified
+replacement — the **streamlined work loop** (now canonical in
+`rules/shared.md` §Work Loop):
+
+1. Plan work (`/plan`, Architect)
+2. Implement to near-complete (`/implement`, Coder — local commits on
+   `main`, no push)
+3. Owner reviews
+4. Iterate with owner on request (fixes / minor scope)
+5. Owner says "complete" → `/complete` runs final tests, commits, pushes
+
+Single trunk (`main`); no `dev`, no PRs required, no branch protection.
+Consequences of the pivot, recorded for the next agent:
+- The `dev` branch is retired (tip merged to `main` at 7962dd7, then
+  deleted). PRs #1–#3 remain as history of the CI verification.
+- The Cloud Build triggers (`plan-time-pr-gate-dev`/`-main`) and the
+  `plan-time-ci` service account **exist but are dormant** — they fire
+  only on PRs, which are now optional. Kept (idle cost ~zero) so M4/M5
+  can re-activate instead of rebuilding; the two setup gotchas (dedicated
+  SA, `/gcbrun` disabled) are already solved in their config.
+- The GitHub App `administration` permission ask above is **withdrawn**.
+- `.devin/workflows/dev.md` and `main.md` deleted; `/complete` pushes
+  `main` directly.
 
 ## Goal
 

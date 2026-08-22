@@ -32,7 +32,7 @@ phase-by-phase per `/implement`. Contract:
 ## Code style
 
 - Minimal, focused edits. No refactoring of unrelated logic.
-- Zero commented-out code or TODO markers in final PRs.
+- Zero commented-out code or TODO markers in final commits.
 - Ported files keep a provenance header:
   `Ported from prep-time-web@<sha> <path>` — and get adapted to the
   abstract schema (resources/jobs/venues), never left school-flavored.

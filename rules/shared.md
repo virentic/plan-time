@@ -77,26 +77,45 @@ timeout to `curl`/`wget` (e.g. `--max-time 30`).
 
 Commit aggressively: any sizeable chunk of planned work (a phase, a feature,
 a stable checkpoint) **must** be committed before moving on. Losing code to
-an uncommitted state is unacceptable. Pushing is handled by `/complete` and
-`/dev` — do not push ad hoc between phases.
+an uncommitted state is unacceptable. Pushing is handled by `/complete` —
+do not push ad hoc between phases.
 
-## PR & Merge Protocol
+## Work Loop (owner-ratified 2026-08-22 — replaces the git-flow PR protocol)
 
-Same durable rules as `prep-time-web` (`rules/shared.md` §PR & Merge
-Protocol there; rationale in its `rules/reference/pr-protocol-notes.md`):
+plan-time runs a **dramatically streamlined, single-trunk** process. The
+prep-time-web ceremony (feat/* → dev → main, PR gates, required checks)
+exists to protect a CD pipeline deploying to production; this repo has no
+deploy target yet, so that ceremony is deliberately absent
+(precedent: `prep-time-research` runs a single `main` trunk for the same
+reason; pivot record: `plans/2026-08-22-m1-new-repo-bootstrap.md`
+§Process pivot).
 
-1. **Branch model:** `feat/*` → `dev` (integration) → `main` (release).
-2. **Changes land via PR**, never direct push to `dev`/`main`.
-   (Bootstrap exception, 2026-08-22: the initial scaffold commits landed
-   directly on `main` before any branch protection or CI existed.)
-3. **CI-green is required to merge into `main`, advisory on `dev`.** Never
-   wait on the `dev` check — merge fire-and-forget with
-   `gh pr merge --auto --merge`. The only place an agent waits for green is
-   `dev` → `main` promotion (`/main`).
-   **CI status (M1): not yet wired** — the Cloud Build PR gate is an open
-   M1 Phase-3 item; until it exists, local test runs are the only proof.
-4. **Batch, don't drip:** pushing a `feat/*` branch with no open PR runs
-   zero CI — accumulate a coherent chunk, then open the PR once.
+The loop:
+
+1. **Plan** the work (`/plan`, Architect persona).
+2. **Implement to near-complete** (`/implement`, Coder persona) — local
+   commits on `main`, feature-scoped tests, **no push**.
+3. **Owner reviews** the working result.
+4. **Iterate** with the owner on request — fixes, modifications, minor
+   scope additions; commit as you go.
+5. **Owner says "complete"** → `/complete`: full local test battery, final
+   commit, **push to `main`**.
+
+Rules of the road:
+
+- **Single trunk.** All work happens on `main`. A short-lived local branch
+  is allowed only for a risky experiment you might discard — merge or
+  delete it within the session; never leave one dangling.
+- **Local tests are the gate.** There is no required CI check; `/complete`'s
+  battery is the proof, pasted or filed under `implementations/`.
+- **PRs are optional**, used only if the owner asks for a diff-review
+  surface — never required, never a merge gate.
+- **Dormant CI:** the Cloud Build triggers (`plan-time-pr-gate-dev`/`-main`)
+  and `plan-time-ci` SA exist but only fire on PRs — effectively off. Do
+  not extend or "fix" them; re-activation is an M4/M5 decision, when a
+  deploy target gives a gate something to protect.
+- **Never push between owner-review checkpoints** — the push at `/complete`
+  step 5 is the single publication point of the loop.
 
 ## Git Identity & Authentication
 

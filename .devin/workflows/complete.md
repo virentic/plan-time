@@ -15,7 +15,7 @@ Invoked by the user **after** they have verified the feature delivered by
 ### 1. Run the full verification battery
 
 **Baseline check first:** `git fetch origin && git merge-base --is-ancestor
-origin/dev HEAD` — if it fails, `git merge origin/dev --no-edit` before
+origin/main HEAD` — if it fails, `git merge origin/main --no-edit` before
 running any suite.
 
 **Match effort to risk.** If this wrap-up is **docs/plans-only**, skip the
@@ -54,20 +54,21 @@ wrap-up. A note in the final report is not quarantine.
 5. Status preamble → `COMPLETE — all N phases done (YYYY-MM-DD)`.
 6. Roadmap milestone updated.
 
-### 4. Commit, push, open/update the PR, merge to dev — NO WAITING
+### 4. Commit and push `main` (the loop's single publication point)
 
-- `git branch --show-current` first.
+Single-trunk model (`rules/shared.md` §Work Loop) — no PRs, no `dev`, no
+check-waiting:
+
+- `git branch --show-current` first — should be `main`; if a session
+  branch was used for a risky experiment, merge it into `main` now and
+  delete it.
 - `git add` the plan, roadmap, `implementations/<plan>/`, and regression
   fixes.
 - `git commit -m 'plan(<id>): mark complete; all phases shipped; DoD
   verified'` (multi-line bodies via `git commit -F scratch/<date>-msg.txt`).
-- `git push origin <current-branch>`.
-- Open (or update) the PR into `dev` and submit the merge fire-and-forget:
-  `gh pr create --base dev ...` then `gh pr merge <branch> --auto --merge`.
-  **Do not** run `gh pr checks --watch`, do not poll, never ask the user to
-  check status. `/main` (dev → main) is the only workflow that waits on CI.
-  (Until the Cloud Build PR gate exists — open M1 item — auto-merge may
-  merge immediately; local runs are the only proof, so §1 is not optional.)
+- `git push origin main` — this publishes all the local phase commits from
+  `/implement` and the iteration rounds too. Local test runs (§1) are the
+  only gate; there is no CI check to wait on.
 
 ### 5. Final report
 
@@ -77,7 +78,7 @@ wrap-up. A note in the final report is not quarantine.
   `.devin/changelog.md` with `sed`; 3 newest always stay). Include both
   files in the wrap-up commit.
 - Commits per phase + wrap-up commit; suite results; DoD all `[x]`;
-  PR link.
+  confirmation that `main` was pushed.
 - Confirm: **zero follow-ups, zero owner actions.** New ideas go to
   `plans/backlog/`, never leftover actions.
 
@@ -86,6 +87,7 @@ wrap-up. A note in the final report is not quarantine.
 - ❌ Skipping any suite in §1, or claiming green without pasted output.
 - ❌ Weakening/deleting a test to clear a regression.
 - ❌ Citing a commit/test/file in a DoD line that doesn't exist.
-- ❌ Waiting on or polling the advisory `dev` check.
+- ❌ Opening a PR or waiting on any CI check — single-trunk, local tests
+  are the gate.
 - ❌ Re-asking the user for acceptance — invoking `/complete` is acceptance.
 - ❌ Marking `COMPLETE` while any owner-action item exists.

@@ -91,14 +91,15 @@ The roadmap is `plans/2026-08-22-job-family-roadmap.md`. Update the owning
 milestone row in the same commit as the plan file. Milestone numbering =
 execution order; if N depends on M, M's number must be lower.
 
-### 5. Commit and push
+### 5. Commit (locally — push belongs to `/complete`)
 
 // turbo
-1. `git branch --show-current` first — never assume the active branch.
+1. `git branch --show-current` first — should be `main` (§Work Loop).
 2. `git add plans/<file>` (+ roadmap).
 3. `git commit -m '<short imperative summary>'` (multi-line bodies via
    `git commit -F scratch/<date>-msg.txt`).
-4. `git push -u origin <current-branch>`.
+4. No push — the owner reviews the plan locally; `main` is pushed at the
+   loop's `/complete` step (or on explicit owner request).
 
 ### 6. Report back
 

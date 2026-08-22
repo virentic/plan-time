@@ -45,8 +45,10 @@ as a blocking request — walk the owner through it, wait, verify, continue.
   first phase's commit. Only stop to ask if an open question has **no**
   proposed default.
 - Read end-to-end — acceptance criteria, non-goals, risks.
-- `git fetch origin && git merge-base --is-ancestor origin/dev HEAD` — if it
-  fails, `git merge origin/dev --no-edit` before running any suite.
+- `git fetch origin && git merge-base --is-ancestor origin/main HEAD` — if
+  it fails, `git merge origin/main --no-edit` before running any suite.
+- Confirm you're on `main` (`rules/shared.md` §Work Loop — single trunk;
+  a session branch only for a risky, discardable experiment).
 - Skim linked plans for cross-plan dependencies.
 
 ### 2. Set up the implementation artifact directory

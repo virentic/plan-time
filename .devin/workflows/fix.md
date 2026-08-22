@@ -36,14 +36,15 @@ No commented-out code, no TODO markers.
 - Flip `**Status:**` to `FIXED (commit <hash>)`.
 - Check off *Acceptance / verification* boxes with inline citations.
 
-### 6. Commit and push (current branch)
+### 6. Commit (locally, on `main` — push belongs to `/complete`)
 // turbo
 1. `git branch --show-current` first.
 2. Check `git status` for foreign changes before staging.
 3. `git add <fix files> <test files> plans/debug/<file>`.
 4. `git commit -m 'fix(<slug>): <root-cause one-liner>'` (multi-line bodies
    via `git commit -F scratch/<date>-msg.txt`).
-5. `git push origin <current-branch>`.
+5. No push unless the owner has accepted the fix (§Work Loop — push on
+   "complete" or explicit request).
 
 ### 7. Report back
 Root cause + one-line fix; repro test name (red→green) + suites run;
