@@ -33,6 +33,30 @@ repo grows the surfaces that need them.)
 - **Vertical go-to-market**: the abstraction is internal leverage; the
   product presents as vertical skins.
 
+## R&D Mode — never stall waiting for real-world context (owner, 2026-08-22)
+
+This project is **highly speculative R&D**. There are no customers, no
+practitioner contacts, no real-world datasets — and none are required for
+any current milestone. Rules:
+
+- **Never block on owner-provided real-world context** (contacts,
+  interviews, "real" customer data, market validation). If a plan or doc
+  asks for it, substitute: public domain descriptions, competitor feature
+  lists, general domain knowledge, and **faithfully realistic constructed
+  instances** (realistic scale, messy availabilities, awkward quirks — the
+  adversarial spirit matters, not the provenance).
+- **Assume, document, proceed.** When a decision needs owner input and has
+  any reasonable default: take the default, record it in an "Assumptions"
+  note in the doc/plan you're writing, and keep working. Batch all such
+  items for the owner's next review checkpoint (§Work Loop step 3) — never
+  stop mid-plan to ask.
+- **The only legitimate mid-plan stops** are hard access blockers
+  (credentials, permissions, missing services) and the major-deviation
+  protocol. "I need the owner to tell me about the real world" is neither.
+- An agent session ending with hours of idle waiting is a failure mode.
+  When in doubt: produce the artifact with documented assumptions rather
+  than a question with no artifact.
+
 ## Python
 
 - `uv` only (never `pip`/`venv` directly).

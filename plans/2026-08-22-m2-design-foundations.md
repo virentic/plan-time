@@ -16,8 +16,8 @@ school-skeleton problem from recurring as a plumber-skeleton problem.
 
 ## Goal
 
-Three artifacts, each testable against real instance data before M3 writes
-any solver code:
+Three artifacts, each testable against faithfully realistic instance data
+before M3 writes any solver code:
 1. `docs/design/anchor-domains.md` — the three anchors, with real-world
    instance sketches.
 2. `docs/design/constraint-matrix.md` — every constraint each anchor needs,
@@ -28,22 +28,23 @@ any solver code:
 ## Phase 1: Anchor domain selection
 
 Owner accepted the three defaults (2026-08-22): **trades dispatch,
-clinic/therapist appointments, tutoring center** — substitution remains
-open during this phase if practitioner reachability demands it.
+clinic/therapist appointments, tutoring center**.
 Candidates table kept for reference:
 
-| Candidate | Cadence | Job-shaped fit | Reachability |
-|---|---|---|---|
-| Trades dispatch (plumbing/HVAC, 3–15 techs) | daily | strong (jobs, skills, travel, time windows) | owner network? |
-| Clinic / therapist appointments | daily–weekly | strong (appointments, provider skills, rooms) | ? |
-| Tutoring center | weekly | strong (sessions, tutor quals, rooms) — closest to PrepTime | ? |
-| Home-care visit scheduling | daily | strong, but adds travel-time coupling | ? |
-| Sports-league fixtures | seasonal | moderate; bad cadence | good public data |
+| Candidate | Cadence | Job-shaped fit |
+|---|---|---|
+| Trades dispatch (plumbing/HVAC, 3–15 techs) | daily | strong (jobs, skills, travel, time windows) |
+| Clinic / therapist appointments | daily–weekly | strong (appointments, provider skills, rooms) |
+| Tutoring center | weekly | strong (sessions, tutor quals, rooms) — closest to PrepTime |
+| Home-care visit scheduling | daily | strong, but adds travel-time coupling |
+| Sports-league fixtures | seasonal | moderate; bad cadence |
 
-Selection criteria, in priority order: (1) owner can reach ≥2 real
-practitioners for Phase 4 and later M5; (2) daily/weekly re-solve cadence
-(the learning-loop fix is the point of the pivot); (3) expressible without
-coverage-style rostering or heavy travel-time optimization in v0.
+Selection criteria, in priority order (**R&D mode — no
+practitioner-reachability requirement**, `rules/shared.md` §R&D Mode):
+(1) schema spread (the anti-clone rule below); (2) daily/weekly re-solve
+cadence (the learning-loop fix is the point of the pivot); (3) expressible
+without coverage-style rostering or heavy travel-time optimization in v0;
+(4) richness of public domain knowledge to design against.
 
 Deliberate spread: the three anchors should NOT be near-clones — at least
 one with venues/equipment, one with mobile resources, one high-volume — so
@@ -57,9 +58,9 @@ horizon).
 ## Phase 2: Rule-of-three constraint matrix
 
 For each anchor, enumerate entities, hard constraints, soft objectives —
-from real-world descriptions (practitioner conversation notes, public
-domain descriptions, competitor feature lists), not from what our solver
-happens to support.
+from public domain descriptions, competitor feature lists, and general
+domain knowledge (no practitioner interviews required — §R&D Mode), not
+from what our solver happens to support.
 
 Classify every row into exactly one of:
 - **Core invariant** — appears in ≥2 anchors with identical semantics
@@ -102,9 +103,12 @@ disagreements between anchors resolved with a written decision (the
   lex machinery): coverage/fulfillment > hard preferences > fairness/
   distribution > gaps/waste. Per-anchor default orderings.
 - Draft **M5 kill/pivot criteria** while judgment is cold (finalized in
-  M5): e.g. "≥N of the practitioners complete a real schedule and
-  voluntarily return for a second session within a month" — owner to set N
-  and the wording.
+  M5). R&D-mode framing: criteria must be evaluable **without
+  presupposing recruited users** — e.g. proxy evaluations (owner-as-user
+  completing a realistic scenario end-to-end; scenario evals against the
+  anchor instances). Real-user criteria may be listed as a stretch tier
+  that activates only if/when testers exist. Propose defaults; the owner
+  reviews at the checkpoint, not mid-phase.
 
 Acceptance: all three docs merged; every constraint-matrix core/template
 row has a library entry; the meta-language non-goal restated in the
@@ -112,10 +116,13 @@ library doc's header.
 
 ## Phase 4: Expressibility reality check (go/kill)
 
-For each anchor, obtain 1–2 REAL instances (a practitioner's actual week,
-anonymized, or a faithfully realistic reconstruction — not a synthetic
-sampler output) and hand-translate them into the v0 schema + library on
-paper.
+For each anchor, **construct 1–2 faithfully realistic instances** from
+public domain knowledge (realistic scale, messy availability windows, the
+awkward quirks the domain is known for — adversarial realism is the bar,
+not provenance; a lazy uniform-random sampler output does NOT qualify) and
+hand-translate them into the v0 schema + library on paper. No real
+customer data is required or expected (§R&D Mode); if any ever becomes
+available it upgrades this check, it never gates it.
 
 - **Go:** all three anchors express fully, with quirks handled at skin
   level or consciously deferred.

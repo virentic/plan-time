@@ -27,12 +27,20 @@ mid-plan:
 2. A blocking external dependency (auth failure, outage, missing credential).
 3. The user explicitly asked to pause.
 
-## No owner follow-ups — ever
+## No owner follow-ups — and no owner-waiting either
 
 "Done" means **100% done**. A plan with an "owner needs to do X" line is NOT
-done. If a step genuinely requires the owner (admin permissions,
-console-only UI, credentials): surface it **immediately, mid-implementation**
-as a blocking request — walk the owner through it, wait, verify, continue.
+done. But (`rules/shared.md` §R&D Mode) **almost nothing actually requires
+the owner**:
+
+- Missing real-world context (contacts, real data, domain facts, taste
+  calls with a reasonable default) → **assume, document in the artifact,
+  keep working**. Batch these for the owner's review checkpoint.
+- Only hard access blockers (admin permissions, console-only UI,
+  credentials) justify stopping — surface those immediately as a blocking
+  request, and while waiting, **continue with every phase/task that
+  doesn't depend on it**. Idling a session against an absent owner is a
+  failure mode.
 
 ---
 

@@ -14,8 +14,9 @@ milestone gets its own plan doc (≤4 weeks each per `rules/shared.md`
 - [ ] M3: Solver core — job-family model builder + solver infra port + bench
 - [ ] M4: Product shell — chassis port, entity-agnostic UI core, live
       auto-resolve loop
-- [ ] M5: Vertical skin #1 + chat-intake configurator + real-user validation
-      gate (**go/kill checkpoint**)
+- [ ] M5: Vertical skin #1 + chat-intake configurator + validation
+      gate (**go/kill checkpoint** — proxy validation by default, real
+      users if any exist by then)
 - [ ] M6: Reoptimization hardening (warm-start + fix-and-optimize LNS) +
       vertical skin #2 decision + PrepTime convergence decision
 
@@ -69,7 +70,9 @@ stays; it won the MiniZinc Challenge 2025 across all categories and is the
 right engine for this family). Primary costs: owner time, existing ~$50/mo
 infra, plus a second small VM once the new product deploys (M4+). The M5
 validation gate exists so that the decision to spend the year is made on
-real-user evidence, not momentum.
+evidence, not momentum — proxy evidence (owner-as-user, scenario evals)
+counts; recruiting real testers is an M5 goal, never a prerequisite
+(`rules/shared.md` §R&D Mode).
 
 ## Repo topology decision
 
@@ -87,8 +90,8 @@ real-user evidence, not momentum.
 2. **Repo strategy:** fresh repo with deliberate module ports (not a
    wholesale fork) — ratified.
 3. **Anchor verticals:** trades dispatch, clinic/therapist appointments,
-   tutoring center — accepted for now; M2 Phase 1 may substitute if
-   practitioner reachability demands it.
+   tutoring center — accepted; chosen for schema spread, not market
+   access (§R&D Mode — no contacts required).
 4. **PrepTime upkeep:** handled by the owner outside this roadmap; no SLA
    or maintenance policy is part of this effort.
 
@@ -104,9 +107,12 @@ real-user evidence, not momentum.
   mutate→auto-resolve loop wired end to end. Acceptance: a schedule is
   editable with live re-solve on anchor #1 data.
 - **M5 (validation gate):** vertical skin #1, chat-intake configurator
-  (closed-library mapping only), 3–5 real practitioners using it on their
-  own data. **Pre-written kill/pivot criteria** (drafted in M2, finalized
-  here). This is the checkpoint that decides the rest of the year.
+  (closed-library mapping only), validated by proxy by default — the owner
+  completing realistic end-to-end scenarios + scenario evals against the
+  anchor instances; real testers upgrade the gate if any exist by then
+  (recruiting them is an M5 goal, not a prerequisite). **Pre-written
+  kill/pivot criteria** (drafted in M2, finalized here). This is the
+  checkpoint that decides the rest of the year.
 - **M6 (hardening + expansion):** fix-and-optimize LNS around user edits;
   second vertical skin; decide whether PrepTime is re-implemented as a
   configuration of the new engine or stays frozen.
