@@ -2,11 +2,13 @@
 
 (roadmap: 2026-08-22-job-family-roadmap.md)
 
-**Status:** IMPLEMENTED — awaiting owner review (all four phases done
-2026-08-22; anchors ratified 2026-08-22; the remaining M1 Phase-3 items (CI,
-web skeleton) did not block this markdown-only milestone).
-Verification + acceptance traceability:
-`implementations/2026-08-22-m2-design-foundations/`.
+**Status:** COMPLETE — all 4 phases done (2026-08-22). Owner-accepted via
+`/complete`. Phase commits `87ce7ae` (Phases 1–2) and `e192c66` (Phases 3–4 +
+traceability test); wrap-up commit below. Anchors ratified 2026-08-22; the
+remaining M1 Phase-3 items (CI, web skeleton) did not block this
+markdown-only milestone. Verification + acceptance traceability:
+`implementations/2026-08-22-m2-design-foundations/notes.md`; guarded by
+`tests/test_design_docs_traceability.py` (48 passed).
 **Effort:** ~2–3 weeks, paper/markdown only — no code. This milestone is
 cheap by design: it is the rule-of-three exercise that prevents the
 school-skeleton problem from recurring as a plumber-skeleton problem.
@@ -109,9 +111,12 @@ PrepTime+3-anchor vocabulary mapping table, the two-stage decomposition
 retained with a new **Stage 1.5** for group formation and a bounded
 (3-iteration) travel feedback loop for Anchor A, and the **closed library of
 25 templates** with one page each. Objective families and per-anchor lex
-orderings included. M5 kill/pivot criteria drafted in §5 — shape settled, the
-threshold N left open per owner direction and the plan's own "finalized in
-M5".
+orderings included. M5 kill/pivot criteria drafted in §5 in R&D-mode framing —
+**proxy validation by default** (owner completing realistic end-to-end
+scenarios + scenario evals), every threshold carrying a proposed default so
+the gate is usable as written, and a stated limitation that proxy validation
+cannot test demand: a GO at M5 licenses continued engineering, not evidence of
+a market.
 
 - **Entity schema:** `resource`, `job`, `venue`, `skill/tag`,
   `time-grid/horizon`, `assignment pin` — nouns only, no behavior. Explicit
@@ -153,8 +158,9 @@ library doc's header.
 added fourth artifact `docs/design/expressibility-check.md`. A: GO (travel-time
 *minimization* deferred out of v0). B: GO. C: YELLOW→GO — group composition
 was a genuine expressibility failure, resolved by **2** new templates
-(`participant_exclusivity`, `group_formation`) at the top of the yellow band rather than by admitting a user-supplied matching
-predicate, which would have been the red outcome. Phase 4 also caught a real
+(`participant_exclusivity`, `group_formation`) at the top of the yellow band
+rather than by admitting a user-supplied matching predicate, which would have
+been the red outcome. Phase 4 also caught a real
 Phase-3 defect (`resource_continuity` referenced but unwritten → added as
 T25), which is the mechanism working as intended.
 

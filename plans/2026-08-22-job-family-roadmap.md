@@ -8,9 +8,13 @@ milestone gets its own plan doc (≤4 weeks each per `rules/shared.md`
 
 ## Milestones
 
-- [ ] M1: New repo bootstrap (`plans/2026-08-22-m1-new-repo-bootstrap.md`)
-- [ ] M2: Design foundations — anchor domains, abstract schema, constraint
-      library v0 (`plans/2026-08-22-m2-design-foundations.md`)
+- [x] M1: New repo bootstrap (`plans/2026-08-22-m1-new-repo-bootstrap.md`)
+      — COMPLETE 2026-08-22 (`61db3cb`)
+- [x] M2: Design foundations — anchor domains, abstract schema, constraint
+      library v0 (`plans/2026-08-22-m2-design-foundations.md`) — COMPLETE
+      2026-08-22 (`87ce7ae`, `e192c66`). Verdict: **GO**, family boundary
+      intact; `docs/design/` holds the 10-entity schema and the closed
+      25-template library
 - [ ] M3: Solver core — job-family model builder + solver infra port + bench
 - [ ] M4: Product shell — chassis port, entity-agnostic UI core, live
       auto-resolve loop
@@ -97,7 +101,14 @@ counts; recruiting real testers is an M5 goal, never a prerequisite
 
 ## Milestone sketches (M3–M6, to be planned when reached)
 
-- **M3 (solver core):** port `solver_bridge`/`assignment_bridge` pattern,
+- **M3 (solver core):** starts from M2's outputs — implement constraint
+  library v0 (`docs/design/schema-and-library-v0.md`, 25 templates) and work
+  the NEW encodings in the risk order given in `constraint-matrix.md`
+  §Transfer measurement (`changeover_buffer` first — weak LP bound, the shape
+  that stalled PrepTime's Stage 2). The bench must also settle two M2
+  decisions deliberately left to data: uniform grid vs. interval variables
+  (matrix D3) and the Anchor A feedback loop's iteration distribution
+  (schema doc §2.3). Then: port `solver_bridge`/`assignment_bridge` pattern,
   lex machinery, `solver_hints.py`; write `job_problem.py` model builder
   implementing constraint library v0; sampler + bench harness for the three
   anchors; acceptance: all three anchor instance sets solve OPTIMAL/FEASIBLE

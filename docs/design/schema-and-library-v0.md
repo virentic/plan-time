@@ -651,8 +651,10 @@ a tier's big-M budget.
 ## 5. Draft M5 kill / pivot criteria
 
 Drafted here while judgment is cold, per the plan; **finalized in M5**
-(`plans/2026-08-22-job-family-roadmap.md` M5). Thresholds marked *(open)* are
-deliberately left for M5 — the *shape* is what is worth fixing now.
+(`plans/2026-08-22-job-family-roadmap.md` M5). Every threshold below carries a
+**proposed default** so the gate is usable as written and nothing waits on a
+decision; M5 may revise any of them, but it inherits a complete gate rather
+than a form to fill in.
 
 **Validation mode: proxy by default** (roadmap M5, `rules/shared.md` §R&D
 Mode). The gate is the owner completing realistic end-to-end scenarios plus
@@ -671,15 +673,19 @@ validation worth anything.
    edit → live re-solve), with no hand-editing of JSON or DB rows to get
    past a step. Any such workaround is a failed criterion, logged, not
    smoothed over.
-2. **Closed-library discipline held under intake pressure:** configuring the
-   three anchors required **zero templates invented mid-session** *(open:
-   whether ≤1 post-session template addition is tolerated)*. A new template
-   is legitimate *after* a session with the one-page rigor; inventing one
-   live means the library is not closed in practice, which is the doctrine
-   failing quietly.
+2. **Closed-library discipline held under intake pressure:** **zero**
+   templates invented mid-session, and **≤1** template added afterwards under
+   the one-page rigor across all three anchors *(proposed default)*. A
+   post-session addition is legitimate; inventing one live means the library
+   is not closed in practice, which is the doctrine failing quietly. More than
+   one addition per anchor means M2's library was under-designed and M3's
+   encodings are built on sand.
 3. **Interactive re-solve latency holds** at the sizes in
-   `anchor-domains.md`, including Anchor A's warm-started intra-day
-   re-solves *(open: the exact budget; M3's bench sets it)*.
+   `anchor-domains.md`. *Proposed defaults, to be replaced by M3's measured
+   bench numbers:* warm-started re-solve after a single user edit **p95 ≤ 5 s**
+   (this is the live auto-resolve loop PrepTime proved, and the thing the
+   product is actually selling), cold full solve **≤ 60 s** on the largest
+   anchor instance (C, ~230 jobs).
 4. **Edit→re-solve produces a schedule the owner keeps** rather than
    discards, across a scripted sequence of realistic mutations (emergency
    job inserted, practitioner calls in sick, room taken offline). Recorded
