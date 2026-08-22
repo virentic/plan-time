@@ -1,15 +1,17 @@
 # M1: New Repo Bootstrap (roadmap: 2026-08-22-job-family-roadmap.md)
 
-**Status:** IN PROGRESS — Phases 1, 2, 4 done; Phase 3 partially done
-(remaining: CI PR gate, `web/` skeleton, branch protection)
+**Status:** IN PROGRESS — Phases 1, 2, 4 done; Phase 3 CI + web skeleton
+done, branch protection pending the first green build on `main`
 **Effort:** ~1 week (mostly scaffolding; heavy porting is M3/M4)
 
 - [x] Phase 1: Decisions (owner + architect)
 - [x] Phase 2: Repo creation & access (owner created `virentic/plan-time`,
       Semper Surf access verified by the bootstrap push, 2026-08-22)
 - [ ] Phase 3: Scaffold — rules/workflows/skeleton DONE (bootstrap commit);
-      **remaining: Cloud Build PR-gate CI, `web/` SvelteKit skeleton,
-      `main` branch protection**
+      Cloud Build PR-gate CI + `web/` SvelteKit skeleton DONE
+      (2026-08-22, this commit); **remaining: `main` branch protection**
+      (needs one real PR through `plan-time-pr-gate-main` first so the
+      status-check context exists to require)
 - [x] Phase 4: Migrate roadmap + plans; wire agent conventions (this
       bootstrap commit + tombstones in `prep-time-web`)
 
@@ -59,6 +61,43 @@ Acceptance: an agent in the new repo can `git push` a trivial commit to a
 `feat/*` branch and open a PR via `gh` under the Semper Surf identity.
 
 ## Phase 3: Scaffold
+
+**Completion notes (2026-08-22, Coder session):**
+- CI wired as two triggers in `schedule-class-491815`/`us-east1`,
+  reusing the existing `prep-time-research-gh` Cloud Build GitHub App
+  connection (the app installation already covered `virentic/plan-time` —
+  no new GitHub-side authorization needed, unlike the Semper Surf app in
+  Phase 2): `plan-time-pr-gate-dev` (PRs → `dev`) and
+  `plan-time-pr-gate-main` (PRs → `main`), both running
+  `cloudbuild-ci.yaml` under the dedicated
+  `plan-time-ci@schedule-class-491815.iam.gserviceaccount.com`
+  (`roles/logging.logWriter`, mirroring `prep-time-research-ci`) with
+  `commentControl=COMMENTS_DISABLED` (same `/gcbrun` gotcha as
+  `prep-time-research`: Semper Surf isn't a GitHub collaborator, so its
+  own approval comments never satisfy the default gate).
+- Pipeline is deliberately minimal, matching this milestone's scope (no
+  app code yet): `uv sync && pytest` against a single placeholder test,
+  and `npm ci` + `svelte-check` (`test:lint`) + a placeholder
+  `test:placeholder` script against the new `web/` skeleton. **No
+  docs-only fast-path** — deferred, not forgotten: `prep-time-web`'s
+  version needs an SSH deploy-key secret to `git fetch` the PR base
+  branch from within a Cloud Build step (its own checkout credentials
+  don't survive past the implicit FETCHSOURCE phase), and that
+  deploy-key infra doesn't exist in this repo yet. At the current
+  pipeline's size (seconds, no Playwright/browser matrix) the full gate
+  is cheap enough that skipping the fast-path isn't costing anything
+  real; revisit once `web/` grows a real test suite (M4).
+- `web/` skeleton scaffolded via `npx sv create --template minimal --types
+  ts --add sveltekit-adapter="adapter:node"` — same major versions as
+  `prep-time-web` (Svelte 5, SvelteKit 2, Vite 8, `adapter-node`), no app
+  code. `npm run build` and `npm run test:lint` both verified green
+  locally before commit.
+- Branch protection on `main` intentionally NOT set up yet in this
+  commit: GitHub required-status-check rules can only reference a check
+  context that has reported at least once. Sequencing: land this PR
+  (validates `plan-time-pr-gate-dev`) → open the `dev`→`main` PR
+  (validates `plan-time-pr-gate-main`) → then add the branch-protection
+  rule requiring that context. Tracked as the one remaining Phase 3 item.
 
 File impact (all in the new repo):
 - `.windsurfrules` — single-role to start (architect/coder split can come
